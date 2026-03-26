@@ -1,0 +1,45 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "Stores farmer profile information.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "name": { "type": "string", "description": "Farmer's name" },
+        "phone": { "type": "string", "description": "Farmer's phone number" },
+        "location": { "type": "object", "description": "Farmer's geolocation" },
+        "preferredLanguage": { "type": "string", "enum": ["Kannada", "English", "Hindi", "Telugu", "Malayalam"] }
+      },
+      "required": ["uid", "name", "phone"]
+    },
+    "CropListing": {
+      "title": "Crop Listing",
+      "description": "Stores crops listed by farmers for sale.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Farmer's UID" },
+        "farmerName": { "type": "string", "description": "Farmer's name" },
+        "phone": { "type": "string", "description": "Farmer's phone number" },
+        "cropName": { "type": "string", "description": "Name of the crop" },
+        "quantity": { "type": "number", "description": "Quantity in kg" },
+        "pricePerKg": { "type": "number", "description": "Selling price per kg" },
+        "grade": { "type": "string", "description": "Quality grade (A, B, C)" },
+        "color": { "type": "string", "description": "Crop color" },
+        "location": { "type": "string", "description": "Location of the crop" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "farmerName", "phone", "cropName", "quantity", "pricePerKg"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile documents."
+    },
+    "/listings/{listingId}": {
+      "schema": "CropListing",
+      "description": "Marketplace listings."
+    }
+  }
+}

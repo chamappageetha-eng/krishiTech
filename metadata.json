@@ -1,0 +1,9 @@
+{
+  "name": "AgriSmart - AI Farmer Platform",
+  "description": "An AI-driven agricultural platform with voice assistance, crop disease detection, market demand forecasting, and direct market access.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ]
+}
